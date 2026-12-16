@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sivaranjani Eswaran | Python &amp; Web Developer</title>
+  <meta name="description" content="Portfolio of Sivaranjani Eswaran, a final-year B.Sc. Computer Science student building Python, Flask and machine learning projects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👩‍💻</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Colours (light theme first, dark theme overrides) ---------- */
+    :root {
+      --bg: #f6f5ef;
+      --surface: #ffffff;
+      --ink: #14272b;
+      --muted: #4f6468;
+      --line: #d9dccf;
+      --accent: #0f6b66;
+      --accent-ink: #ffffff;
+      --mark: #f0b429;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d181c;
+      --surface: #14252a;
+      --ink: #e8f1ef;
+      --muted: #9db3b2;
+      --line: #25393e;
+      --accent: #5fd3c4;
+      --accent-ink: #06201d;
+      --mark: #f0b429;
+      color-scheme: dark;
+    }
+
+    /* ---------- Base ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px; /* so the sticky header doesn't cover section titles */
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.05rem/1.7 Literata, Georgia, serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, .brand, .btn, nav a {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--mark);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- Header and navigation ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      background: var(--line);
+    }
+
+    .tools {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    #menu {
+      display: none; /* only shown on small screens */
+    }
+
+    @media (max-width: 760px) {
+      #menu {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 64px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        display: none;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        padding: 10px 20px 16px;
+      }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      gap: 32px;
+      padding: 56px 0 64px;
+      align-items: center;
+    }
+
+    @media (min-width: 800px) {
+      .hero {
+        grid-template-columns: 1.3fr 1fr;
+        padding: 88px 0;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 8vw, 4.6rem);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p.role {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin: 14px 0 12px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .photo {
+      justify-self: center;
+      width: min(78%, 340px);
+      aspect-ratio: 4 / 5;
+      border-radius: 999px 999px 24px 24px;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 12px 12px 0 var(--mark);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    /* About + credentials share this two-column layout */
+    .about {
+      display: grid;
+      gap: 28px;
+    }
+
+    @media (min-width: 800px) {
+      .about {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    .facts {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .facts li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .facts b {
+      display: block;
+      font-family: "Bricolage Grotesque", sans-serif;
+    }
+
+    /* ---------- Skills ---------- */
+    .skills {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .skill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .skill h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .chips li {
+      font-size: 0.9rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    /* ---------- Projects ---------- */
+    .projects {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card .row {
+      margin-top: auto; /* pushes the buttons to the bottom so all cards line up */
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .card .btn {
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+
+    .badge {
+      align-self: flex-start;
+      font: 700 0.8rem "Bricolage Grotesque", sans-serif;
+      background: var(--mark);
+      color: #241a00;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    /* ---------- Credentials ---------- */
+    .timeline {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline li {
+      display: grid;
+      gap: 2px;
+      padding-left: 18px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .timeline b {
+      font-family: "Bricolage Grotesque", sans-serif;
+    }
+
+    .timeline span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .sub-heading {
+      margin-bottom: 12px;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-intro {
+      margin-bottom: 24px;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    /* Two even columns on desktop, one column on phones */
+    .contact-grid {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 640px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-grid a {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      min-height: 84px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .contact-grid a:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .contact-label {
+      font: 700 0.85rem "Bricolage Grotesque", sans-serif;
+      color: var(--accent);
+    }
+
+    .contact-value {
+      font-size: 1.02rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ---------- Project popup ---------- */
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--ink);
+      max-width: 560px;
+      width: calc(100% - 32px);
+      padding: 26px;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    dialog h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    dialog ul {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    dialog .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Respect people who turn animations off */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn:hover,
+      .contact-grid a:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">Sivaranjani Eswaran</a>
+
+      <nav id="nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="tools">
+        <button class="icon-btn" id="theme" aria-label="Switch to dark theme">🌙</button>
+        <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Sivaranjani Eswaran</h1>
+          <p class="role">Python &amp; web developer</p>
+          <p class="lead">Final-year B.Sc. Computer Science student. I build Flask apps and machine learning tools that solve a real problem, from spotting students at risk of dropping out to waking up drowsy drivers.</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="photo">
+          <img src="photo.png" alt="Portrait of Sivaranjani Eswaran" width="340" height="425">
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <div class="about">
+          <div>
+  <p>
+    I am a final-year B.Sc. Computer Science student with a strong
+    foundation in Python programming and web development. I have
+    hands-on experience developing applications using Python, Flask,
+    HTML, CSS, JavaScript, and database technologies such as MySQL
+    and SQLite.
+  </p>
+
+  <p style="margin-top: 14px">
+    My project experience includes developing an AI-powered Resume
+    Builder, a Driver Safety Monitoring System using computer vision,
+    and EduGuard AI, an intelligent student-support platform.
+    These projects have strengthened my problem-solving abilities,
+    technical understanding, and practical application of software
+    development concepts.
+  </p>
+
+  <p style="margin-top: 14px">
+    I also completed a 15-day Web Development Internship at
+    Netlush Technologies, Palani, where I gained practical exposure
+    to web development and application development.
+  </p>
+
+  <p style="margin-top: 14px">
+    I am passionate about continuous learning, exploring emerging
+    technologies, and building practical software solutions.
+    I am currently seeking entry-level opportunities in Python
+    Development, Web Development, or Software Engineering where
+    I can contribute my skills while growing professionally.
+  </p>
+</div>
+          <ul class="facts">
+            <li><b>Education</b>B.Sc. Computer Science, final year, 82.1%</li>
+            <li><b>Experience</b>15-day Web Developer Intern, Netlush Technologies, Palani</li>
+            <li><b>Based in</b>Palani, Tamil Nadu</li>
+            <li><b>Languages</b>Tamil and English</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrap">
+        <h2>Tech stack</h2>
+        <div class="skills">
+          <div class="skill">
+            <h3>Programming</h3>
+            <ul class="chips"><li>Python</li><li>Java (basics)</li><li>C++</li></ul>
+          </div>
+          <div class="skill">
+            <h3>Web</h3>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Flask</li><li>Bootstrap</li></ul>
+          </div>
+          <div class="skill">
+            <h3>Data &amp; ML</h3>
+            <ul class="chips"><li>scikit-learn</li><li>pandas</li><li>OpenCV</li><li>MediaPipe</li><li>Plotly</li></ul>
+          </div>
+          <div class="skill">
+            <h3>Databases &amp; tools</h3>
+            <ul class="chips"><li>SQLite</li><li>MySQL</li><li>FastAPI</li><li>Streamlit</li><li>Git &amp; GitHub</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="wrap">
+        <h2>Featured projects</h2>
+        <div class="projects">
+
+          <article class="card">
+            <h3>EduGuard AI</h3>
+            <p>An early-warning system that predicts which students may drop out, explains why, and gives each one a concrete study plan.</p>
+            <div class="row">
+              <a class="btn primary" href="https://eduguard-ai-c0wk.onrender.com" target="_blank" rel="noopener">Live demo</a>
+              <button class="btn ghost" data-project="eduguard">Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>AI Resume Builder</h3>
+            <p>Sign up, fill a step-by-step form, check your resume against 10 job roles and download it as a PDF.</p>
+            <div class="row">
+              <a class="btn primary" href="https://ai-resume-builder-2hgs.onrender.com/" target="_blank" rel="noopener">Live demo</a>
+              <button class="btn ghost" data-project="resume">Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>DriverSafetyAI</h3>
+            <p>A camera-based drowsiness detector that tracks eyes, mouth and head position and sends sound, voice and Telegram alerts.</p>
+            <div class="row">
+              <a class="btn primary" href="https://github.com/Siva1560" target="_blank" rel="noopener">View on GitHub</a>
+              <button class="btn ghost" data-project="driver">Details</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section id="credentials">
+      <div class="wrap">
+        <h2>Credentials</h2>
+        <div class="about">
+          <div>
+            <h3 class="sub-heading">Certifications</h3>
+            <ul class="timeline">
+              <li><b>Oracle AI Database Certified Foundations Associate</b><span>Sep 2026 to Sep 2028</span></li>
+              <li><b>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</b><span>Aug 2025 to Aug 2027</span></li>
+              <li><b>Cybersecurity, Tech Mahindra Foundation</b><span>Skill India Digital Hub, 10 hours, Dec 2026</span></li>
+              <li><b>Data Analytics and Visualization using APEX</b><span>Naan Mudhalvan, May 2026</span></li>
+              <li><b>Python, JavaScript and Web Development Basics</b><span>GCI EDU, grade A+, Dec 2026</span></li>
+              <li><b>Data Analytics MasterClass</b><span>NoviTech R&amp;D, Jul to Aug 2025</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-heading">Publication &amp; events</h3>
+            <ul class="timeline">
+              <li><b>Smart Tutoring Systems Using Machine Learning for Inclusive Digital Education</b><span>NCETCSC-2026, Maharani Arts &amp; Science College, Dharapuram, 9 Sep 2026</span></li>
+              <li><b>GUVI x HCL webinar</b><span>Transform Data into Decisions, 11 Dec 2026</span></li>
+              <li><b>National Financial Literacy Quiz 2026</b><span>Online round participant</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="contact-intro">I'm open to entry-level roles and internships. Email is the quickest way to reach me.</p>
+
+        <ul class="contact-grid">
+          <li>
+            <a href="mailto:ranjendranranjani156@gmail.com">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">ranjendranranjani156@gmail.com</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="https://github.com/Siva1560" target="_blank" rel="noopener">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/Siva1560</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/sivaranjani-eswaran-b345b52b7" target="_blank" rel="noopener">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">Sivaranjani Eswaran</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Sivaranjani Eswaran. Palani, Tamil Nadu.</div>
+  </footer>
+
+  <!-- Popup used by the "Details" buttons -->
+  <dialog id="modal" aria-labelledby="m-title">
+    <h3 id="m-title"></h3>
+    <p id="m-desc"></p>
+    <ul id="m-list"></ul>
+    <p><b>Built with:</b> <span id="m-stack"></span></p>
+    <div class="row" id="m-links"></div>
+    <div class="row">
+      <button class="btn ghost" id="m-close">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    // ----- Theme toggle -----
+    // Uses the saved choice if there is one, otherwise the system setting.
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme');
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      themeButton.textContent = theme === 'dark' ? '☀️' : '🌙';
+      themeButton.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      );
+    }
+
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch (err) {
+      // storage can be blocked in private mode, that's fine
+    }
+
+    const systemPrefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+    themeButton.addEventListener('click', function () {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (err) {}
+    });
+
+
+    // ----- Mobile menu -----
+    const nav = document.getElementById('nav');
+    const menuButton = document.getElementById('menu');
+
+    function setMenu(isOpen) {
+      nav.classList.toggle('open', isOpen);
+      menuButton.setAttribute('aria-expanded', isOpen);
+    }
+
+    menuButton.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('open'));
+    });
+
+    // close the menu after tapping a link
+    nav.addEventListener('click', function (event) {
+      if (event.target.tagName === 'A') {
+        setMenu(false);
+      }
+    });
+
+
+    // ----- Project details popup -----
+    const projects = {
+      eduguard: {
+        title: 'EduGuard AI',
+        desc: 'Built for SVC Buildathon 2026. It flags students at risk of dropping out, explains the reasons, and turns each flag into a plan a mentor can act on.',
+        points: [
+          'Trained on the UCI Predict Students\' Dropout dataset (4,424 students); test ROC AUC about 0.90',
+          'Gender, nationality and family background are left out on purpose',
+          'Risk-sorted class dashboard, per-student explanations and a what-if simulator',
+          '4-week study plan, PDF report and mentor follow-up tracker',
+          'Secure teacher and student logins, with a distress safety net that points to Tele-MANAS 14416'
+        ],
+        stack: 'Python, FastAPI, scikit-learn, pandas, SQLite, fpdf2, HTML, CSS, JavaScript',
+        links: [['Live demo', 'https://eduguard-ai-c0wk.onrender.com']]
+      },
+      resume: {
+        title: 'AI Resume Builder',
+        desc: 'A website that helps students build a resume and prepare for job applications.',
+        points: [
+          'Account sign-up and login',
+          'Step-by-step form to enter resume details',
+          'Checks the resume against 10 job roles and suggests improvements',
+          'Generates likely interview questions from the resume',
+          'Downloads the finished resume as a PDF'
+        ],
+        stack: 'HTML, CSS, Bootstrap, Python, Flask, SQLite, ReportLab',
+        links: [['Live demo', 'https://ai-resume-builder-2hgs.onrender.com/']]
+      },
+      driver: {
+        title: 'DriverSafetyAI',
+        desc: 'A drowsiness detection system that watches the driver through a camera and warns them when they look sleepy.',
+        points: [
+          'Tracks eyes, mouth and head position to catch closing eyes, yawning and nodding off',
+          'Live video view with on-screen alerts',
+          'Warnings by sound, voice and Telegram message',
+          'Separate dashboard with safety scores and trends over time'
+        ],
+        stack: 'Python, OpenCV, MediaPipe, PyQt5, SQLite, Streamlit, Plotly',
+        links: [['GitHub profile', 'https://github.com/Siva1560']]
+      }
+    };
+
+    const modal = document.getElementById('modal');
+    const modalList = document.getElementById('m-list');
+    const modalLinks = document.getElementById('m-links');
+
+    function openProject(key) {
+      const project = projects[key];
+
+      document.getElementById('m-title').textContent = project.title;
+      document.getElementById('m-desc').textContent = project.desc;
+      document.getElementById('m-stack').textContent = project.stack;
+
+      // build the bullet list
+      modalList.innerHTML = '';
+      project.points.forEach(function (text) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        modalList.appendChild(item);
+      });
+
+      // build the link buttons
+      modalLinks.innerHTML = '';
+      project.links.forEach(function (link) {
+        const a = document.createElement('a');
+        a.className = 'btn primary';
+        a.href = link[1];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = link[0];
+        modalLinks.appendChild(a);
+      });
+
+      modal.showModal();
+    }
+
+    document.querySelectorAll('[data-project]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        openProject(button.dataset.project);
+      });
+    });
+
+    document.getElementById('m-close').addEventListener('click', function () {
+      modal.close();
+    });
+
+    // clicking the dark area outside the popup also closes it
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        modal.close();
+      }
+    });
+  </script>
+</body>
+</html>
