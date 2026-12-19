@@ -210,6 +210,13 @@ function chips(el, list, kind, star) {
   }));
 }
 function lists() { chips($('#favs'), favs, 'fav', true); chips($('#recent'), recents, 'rec', false); }
+// Reverse geocoding: coordinates -> city name (free, no key, CORS enabled)
+async function reverseGeo(lat, lon) {
+  try {
+    const r = await get(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+    return { name: r.city || r.locality || r.principalSubdivision || '', country: r.countryCode || '' };
+  } catch (e) { return { name: '', country: '' }; }
+}
 async function load(q, quiet) {
   if (busy) return;
   busy = true;
@@ -217,7 +224,12 @@ async function load(q, quiet) {
   $('.go').disabled = true;
   try {
     const d = await (KEY ? owm(q) : meteo(q));
-    if (typeof q === 'object' && q.geo) { d.geo = true; d.place = { name: d.place.name === 'Your location' || !d.place.name ? 'Your location' : d.place.name, country: d.place.country, lat: q.lat, lon: q.lon }; }
+    if (typeof q === 'object' && q.geo) {
+      d.geo = true;
+      // Turn the GPS coordinates into a real place name (falls back to "Your location" if the lookup fails)
+      const rg = await reverseGeo(q.lat, q.lon);
+      d.place = { name: rg.name || 'Your location', country: rg.country || '', lat: q.lat, lon: q.lon };
+    }
     d.updated = new Date(); data = d;
     render(); setStatus('');
     if (!d.geo) {
